@@ -1,42 +1,25 @@
 # Getting started
 
-This tutorial is for a Windows user who wants to run the timer from source.
-The source defines the commands below. This review did not build or run the Windows app.
+## Open the app
 
-## Run the timer
+1. On a PC with 64-bit Windows (x64), [download WindowsTimerApp.exe](https://github.com/wszaq/WinTimerApp/releases/latest/download/WindowsTimerApp.exe).
+2. Open the downloaded file. The timer starts in the **Ready** state with 60 minutes selected.
 
-1. Install the .NET 8 SDK on Windows.
-2. Open a terminal in the repository folder.
-3. Run:
+To check a download, run this PowerShell command in the download folder. Compare the result with the SHA-256 digest for the executable on the [release page](https://github.com/wszaq/WinTimerApp/releases/latest).
 
 ```powershell
-dotnet run --project WindowsTimerApp.csproj
+Get-FileHash .\WindowsTimerApp.exe -Algorithm SHA256
 ```
 
-The project requires Windows Forms and targets `net8.0-windows`. See [WindowsTimerApp.csproj](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/WindowsTimerApp.csproj#L1-L9).
-The startup code creates a timer with 3,600 seconds. See [Program.cs](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/Program.cs#L16-L26).
+## Set a shutdown time
 
-4. Select **Start** to start the countdown.
-5. Select **Pause** to pause it.
-6. Select **Start** to continue.
-7. Select **Reset** to return to 3,600 seconds.
+1. Choose **15 min**, **30 min**, **1 hour**, or **2 hours**. For a different duration, enter 1 to 1440 whole minutes in **Custom minutes**.
+2. Save your work. Select **Start shutdown timer**. The window shows the remaining time and the planned shutdown time.
+3. To stop the countdown temporarily, select **Pause timer**. Select **Resume timer** to continue from the remaining time.
+4. To cancel the shutdown, select **Cancel timer** before the countdown ends. The app returns to **Ready**. You can then set a different duration.
 
-The plus and minus buttons change the time by 60 seconds.
-The window remains above other windows. See [MainForm.cs](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/MainForm.cs#L25-L50).
-At zero, the app displays a message and changes the tray text.
-See [MainForm.cs](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/MainForm.cs#L89-L94).
-Use the tray menu's **Exit** item to close the app. See [TrayController.cs](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/TrayController.cs#L12-L24).
+At zero, the app requests a Windows shutdown without another prompt from the timer.
 
-## Publish a Windows executable
+## Use the system tray
 
-From the repository folder, run:
-
-```sh
-dotnet publish -c Release -r win-x64 --self-contained true -o ./publish_output
-```
-
-This is the exact command in [publish.sh](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/publish.sh#L1-L2).
-It selects 64-bit Windows and includes the runtime in `publish_output`.
-The installer expects `WindowsTimerApp.exe` in this output. See [installer/WindowsTimerApp.iss](https://github.com/wszaq/WinTimerApp/blob/d8cbacf75df1182968c3e78dbee7cd76c1347be7/installer/WindowsTimerApp.iss#L11-L17).
-
-For installer tools and tests, read [Reference](Reference).
+Minimize the window to keep the timer running in the system tray. Double-click the tray icon to open the window again. You can also right-click the icon and select **Open timer**, **Cancel timer**, or **Exit**. Closing the app cancels the countdown.
